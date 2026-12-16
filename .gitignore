@@ -1,0 +1,10 @@
+source/
+local/
+*.mp4
+*.zip
+__pycache__/
+.venv/
+films/
+production/
+renders/
+!learning/preview-*.mp4

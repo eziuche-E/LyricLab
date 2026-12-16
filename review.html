@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>LyricLab | Frame review</title>
+<style>body{background:#111525;color:#faf1dc;font:16px system-ui;margin:4vw auto;max-width:1000px;padding:1rem}section{display:flex;gap:24px;flex-wrap:wrap;align-items:center}video{width:min(480px,92vw);max-height:60vh;background:black}canvas{width:210px;image-rendering:pixelated}button,select,input{font:inherit;background:#222c44;color:#ffd08c;border:1px solid #495678;padding:7px;border-radius:6px}input{width:80px}h1{color:#ffa889}a{color:#a0ccff}p{line-height:1.5}</style>
+<h1>LyricLab / Frame review</h1>
+<select id="sel"></select> <button id="back">−1</button> <input type=number min=0 id="num"> <button id="next">+1</button> <a id="csv">Measurements</a>
+<p id="label"></p>
+<section><video controls preload=metadata></video><div><p>Decoded frame</p><canvas></canvas></div></section>
+<p>Use ← and → to step. The number starts at zero. The small image comes from the decoded sheet. Click below to jump to any of the 100 frames on this page.</p>
+<img id="grid" style="width:100%;cursor:crosshair"><script>
+const clips=[{"id": "01", "file": "v12025gd0000d2hlmqfog65snaocbe90.mp4", "frames": 2100, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "02", "file": "v12025gd0000d3loe37og65r29lk0pug.mp4", "frames": 1931, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "03", "file": "v12025gd0000db0rlqvog65u7jv195j0.mp4", "frames": 1069, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "04", "file": "v12025gd0000dbi83s7og65liuqlo7b0.mp4", "frames": 1935, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "05", "file": "v12025gd0000dblfddvog65jk39oflt0.mp4", "frames": 723, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "06", "file": "v12025gd0000dbn88mvog65pp397tvlg.mp4", "frames": 1597, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "07", "file": "v12025gd0000dbsq9jnog65j4jsjgagg.mp4", "frames": 1254, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "08", "file": "v12025gd0000dcgmb97og65h5so8i50g.mp4", "frames": 799, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "09", "file": "v12044gd0000d0taph7og65tluk0uubg.mp4", "frames": 777, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "10", "file": "v12044gd0000d2fccjvog65o5ub9qb50.mp4", "frames": 1929, "size": [576, 864], "fps": 30, "timebase": "1/15360"}, {"id": "11", "file": "v12044gd0000dc3ptq7og65karmldrqg.mp4", "frames": 1342, "size": [576, 576], "fps": 30, "timebase": "1/15360"}, {"id": "12", "file": "v12044gd0000dcel6e7og65pvvisc78g.mp4", "frames": 933, "size": [576, 1024], "fps": 30, "timebase": "1/15360"}],el=id=>document.getElementById(id),v=document.querySelector('video'),g=el('grid'),c=document.querySelector('canvas'),s=el('sel'),n=el('num')
+let d,f=0,page
+clips.forEach(b=>s.add(new Option(b.id+' / '+b.frames+' frames')))
+function paint(){if(!g.naturalWidth)return;c.width=120;c.height=g.naturalHeight/10;c.getContext('2d').drawImage(g,f%10*120,Math.floor(f%100/10)*c.height,120,c.height,0,0,120,c.height)}
+g.onload=paint
+function go(j,seek=true){f=Math.min(d.frames-1,Math.max(0,Math.floor(j)));n.value=f
+if(seek){v.pause();v.currentTime=(f+.5)/30}
+let k=Math.floor(f/100)
+if(page!==k){page=k;g.src='local/'+d.id+'-'+String(k).padStart(3,'0')+'.jpg'}else paint()
+el('label').textContent=(f/30).toFixed(3)+' s   /   '+d.file+'   /   sheet starts at '+k*100}
+s.onchange=()=>{d=clips[s.selectedIndex];page=-1;v.src='source/'+d.file;n.max=d.frames-1;el('csv').href='frames/'+d.id+'.csv';go(0,false)}
+g.onclick=e=>go(page*100+Math.floor(e.offsetY/g.height*10)*10+Math.floor(e.offsetX/g.width*10))
+el('next').onclick=()=>go(f+1);el('back').onclick=()=>go(f-1);n.onchange=()=>go(+n.value)
+document.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&e.target!==n){e.preventDefault();go(f+(e.key==='ArrowRight'?1:-1))}}
+v.ontimeupdate=()=>{if(!v.paused)go(v.currentTime*30,false)}
+s.onchange()
+</script></html>

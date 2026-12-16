@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LyricLab • Snowfall</title>
+<style>body{background:#101825;color:#f8f3eb;max-width:1060px;margin:auto;padding:4%;font:16px/1.55 system-ui}h1{font:clamp(34px,6vw,64px) Georgia;margin:.25em 0}small,a{color:#84dcd6}button{border:1px solid #787e91;background:#202d40;color:#fff;padding:9px;border-radius:5px;cursor:pointer;margin:3px}button:hover{background:#41526f}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}video,img{width:100%;display:block}article{background:#192437;padding:12px}output{display:block;color:#ffca99;font-variant-numeric:tabular-nums}p{max-width:76ch}h2{margin-top:2em}</style>
+<small>LYRICLAB &nbsp; / &nbsp; OUR WORK &nbsp; / &nbsp; 01</small><h1>Snowfall across three cuts</h1>
+<p>Jump to a shared moment or play the opening together with audio from the longest cut. Use each player to explore the rest. Frame numbers start at zero.</p>
+<div id="jump"></div><section></section>
+<h2>How does the world change?</h2><p>Each row shows a reference before and after a reveal on the left, then our 65-second cut on the right. Read across each row.</p>
+<a href="comparison.jpg"><img src="comparison.jpg" alt="Reference transitions compared with our globe, ship and ice"></a>
+<p><b>01 · Scale.</b> Watch the tiny heart stay centered as the village becomes a book illustration. Our bridge becomes a globe, but the couple shifts abruptly. Try matching their silhouettes through the cut.</p>
+<p><b>02 · Lettering.</b> The station camera travels through the type. Our ship carries the words on its hull. Try letting a letter fill the frame before passing through to the hands.</p>
+<p><b>03 · Patience.</b> Both shots hold back the whole heart. Our pullback takes longer. Test whether the central words help or distract as the second curve appears.</p>
+<a href="versions.jpg">Open the three-cut contact sheet</a> · <a href="README.md">Study notes</a>
+<script>
+const players=[],section=document.querySelector('section'),jump=document.querySelector('#jump')
+let groupPlay=false
+function button(parent,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b)}
+for(const [i,fps,d] of [[1,24,10],[2,24,20],[3,30,65]]){
+ const a=document.createElement('article');section.append(a)
+ a.innerHTML='<b>V'+i+' · '+d+' seconds · '+fps+' fps</b><video playsinline controls preload="auto" src="preview-'+i+'.mp4"></video><output></output><div></div><a href="strip-'+i+'.jpg">Every frame</a> · <a href="frames-'+i+'.csv">CSV</a>'
+ const v=a.querySelector('video'),o=a.querySelector('output'),bar=a.querySelector('div');players.push(v)
+ const frame=()=>Math.min(d*fps-1,Math.floor(v.currentTime*fps+.0001))
+ function update(){o.textContent=v.currentTime.toFixed(3)+' s  /  #'+frame()}
+ v.ontimeupdate=v.onseeked=update;update()
+ for(const j of [-1,1])button(bar,j<0?'−1 frame':'+1 frame',()=>{stopAll();v.currentTime=(Math.max(0,Math.min(d*fps-1,frame()+j))+.5)/fps})
+}
+function stopAll(){groupPlay=false;players.forEach(v=>{v.pause();v.muted=false})}
+function seek(t){stopAll();players.forEach(v=>v.currentTime=t)}
+for(const [t,title] of [[1,'Sign'],[3.25,'Globe'],[5,'Tears'],[8,'Heart']])button(jump,title+' · '+t+'s',()=>seek(t))
+button(jump,'Play first 10s',()=>{seek(0);groupPlay=true;players.forEach((v,i)=>{v.muted=i!==2;v.play().catch(stopAll)})})
+button(jump,'Pause all',stopAll)
+setInterval(()=>{if(!groupPlay)return;let t=players[2].currentTime;if(t>=10||players[0].ended){stopAll();return}for(let v of players.slice(0,2))if(Math.abs(v.currentTime-t)>.12)v.currentTime=t},70)
+</script></html>

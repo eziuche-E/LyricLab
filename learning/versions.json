@@ -1,0 +1,23 @@
+[
+  {
+    "file": "Snowfall-With-Music.mp4",
+    "sha256": "670690a7d03db12c81e2872a8e7b8ed6c9b9622e2c15bf1384967f291bee1c44",
+    "fps": 24,
+    "frames": 240,
+    "preview_bytes": 374044
+  },
+  {
+    "file": "Snowfall-20s.mp4",
+    "sha256": "a98add649ed170e46ff83bb968c7dea50ba570e7b02913db71253bddf2a5dfda",
+    "fps": 24,
+    "frames": 480,
+    "preview_bytes": 835580
+  },
+  {
+    "file": "Half-A-Man.mp4",
+    "sha256": "f6ee77c92585a696102f1d1eded39625b9bd08aa321f06813a18c20abf0f3dbd",
+    "fps": 30,
+    "frames": 1950,
+    "preview_bytes": 2415042
+  }
+]

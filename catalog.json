@@ -1,0 +1,134 @@
+{
+  "292897b4cb2b1af5b95e249e1ad856f7d4ccfa3b34d5a668c5502d543616c4bd": {
+    "id": "01",
+    "file": "v12025gd0000d2hlmqfog65snaocbe90.mp4",
+    "frames": 2100,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "6e82b263d302814f70d32f97be59d93a87fe5776060cebb5200ff0f2366412b2": {
+    "id": "02",
+    "file": "v12025gd0000d3loe37og65r29lk0pug.mp4",
+    "frames": 1931,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "b7ef0b4214607d657d80d5b4ac3d208a27c4c3b8163109f3b5e8feca767d6037": {
+    "id": "03",
+    "file": "v12025gd0000db0rlqvog65u7jv195j0.mp4",
+    "frames": 1069,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "5d619a7f37e614c6919630077c8a680ce6840f9ed42577659a5267ffed105b5f": {
+    "id": "04",
+    "file": "v12025gd0000dbi83s7og65liuqlo7b0.mp4",
+    "frames": 1935,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "82c1219473efa112f4c27641b4584bc8789f400311ad9a1415faec6c4f66cc72": {
+    "id": "05",
+    "file": "v12025gd0000dblfddvog65jk39oflt0.mp4",
+    "frames": 723,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "2ce0ea8ceea2451a96b040e931e64819573e7e00709b759806127a43d6542f64": {
+    "id": "06",
+    "file": "v12025gd0000dbn88mvog65pp397tvlg.mp4",
+    "frames": 1597,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "e653e5a14966e6d9741f5e0ced191bd85a8b52f529ae81cc4d728e4869a3a256": {
+    "id": "07",
+    "file": "v12025gd0000dbsq9jnog65j4jsjgagg.mp4",
+    "frames": 1254,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "0616fd064e8e479069949814dab1b98205a6c62deee2dd2268736b9db68e58e4": {
+    "id": "08",
+    "file": "v12025gd0000dcgmb97og65h5so8i50g.mp4",
+    "frames": 799,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "b05881d31290c988bf76f1f3a74e67aeaa386097ac016eae2dcb526097861339": {
+    "id": "09",
+    "file": "v12044gd0000d0taph7og65tluk0uubg.mp4",
+    "frames": 777,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "5b24d1271808e7be4e87e322a8801126b519e9514dcaad98ea80b3f0ddab285f": {
+    "id": "10",
+    "file": "v12044gd0000d2fccjvog65o5ub9qb50.mp4",
+    "frames": 1929,
+    "size": [
+      576,
+      864
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "8fc8ae11bad6c18c1aaaa5ce1d279e45c089238b1085484a8a71110ad2022549": {
+    "id": "11",
+    "file": "v12044gd0000dc3ptq7og65karmldrqg.mp4",
+    "frames": 1342,
+    "size": [
+      576,
+      576
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  },
+  "596ae9d7e2d60ca3b00b78f81da74a06357f9c008a217cdbd3bdf52ba4766e18": {
+    "id": "12",
+    "file": "v12044gd0000dcel6e7og65pvvisc78g.mp4",
+    "frames": 933,
+    "size": [
+      576,
+      1024
+    ],
+    "fps": 30,
+    "timebase": "1/15360"
+  }
+}
